@@ -53,7 +53,7 @@ class ExamRoom:
             i += 1
 
         # reverse for the right.
-        right_cell = self.examRoom[p + 1]
+        right_cell = self.examRoom[p + 1] if p < len(self.examRoom) - 1 else (-1,)
         hold = 0 if right_cell == (-1,) else right_cell[1]
         hold += 1
         self.examRoom[p] = (self.examRoom[p][0], hold)
@@ -65,13 +65,17 @@ class ExamRoom:
 
 
 # Your ExamRoom object will be instantiated and called as such:
-obj = ExamRoom(10)
-param_1 = obj.seat()
-param_2 = obj.seat()
-param_3 = obj.seat()
-param_4 = obj.seat()
-print(obj.examRoom)
-obj.leave(3)
-print(obj.examRoom)
-param_5 = obj.seat()
-print(obj.examRoom)
+ops = ["ExamRoom","seat","seat","seat","leave","leave","seat","seat","seat","seat","seat","seat","seat","seat","seat","leave"]
+args = [[10],[],[],[],[0],[4],[],[],[],[],[],[],[],[],[],[0]]
+obj = None
+res = []
+for op, arg in zip(ops, args):
+    if op == "ExamRoom":
+        obj = ExamRoom(arg[0])
+        res.append(None)
+    elif op == "seat":
+        res.append(obj.seat())
+    elif op == "leave":
+        obj.leave(arg[0])
+        res.append(None)
+print(res)
